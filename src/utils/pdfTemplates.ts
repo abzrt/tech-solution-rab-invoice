@@ -22,130 +22,155 @@ function nl2br(str: string | null | undefined): string {
 function buildStyles(themeColor: string): string {
   const accent = themeColor || '#1e3a8a';
   return `
-  @page { size: A4; margin: 14mm 15mm 16mm 15mm; }
+  @page { size: A4; margin: 14mm 15mm 15mm 15mm; }
   * { box-sizing: border-box; }
   :root { --accent: ${accent}; }
-  body {
+  html, body {
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    font-family: 'Segoe UI', 'Inter', Arial, Helvetica, sans-serif;
     color: #0f172a;
-    font-size: 11px;
-    line-height: 1.45;
+    font-size: 10.5px;
+    line-height: 1.5;
     background: #ffffff;
+    font-variant-numeric: tabular-nums;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .page {
     width: 100%;
     position: relative;
+    background: #ffffff;
+  }
+  @media screen {
+    .page {
+      padding: 36px 42px 44px 42px;
+      min-height: 1122px;
+    }
+  }
+  @media print {
+    .page {
+      padding: 0;
+    }
+  }
+  .top-accent-bar {
+    height: 5px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, #06b6d4 100%);
+    border-radius: 99px;
+    margin-bottom: 18px;
   }
   .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 14px;
-    border-bottom: 3px solid var(--accent);
-    box-shadow: 0 2px 0 0 #06b6d4;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid #e2e8f0;
     margin-bottom: 18px;
+    gap: 16px;
   }
   .brand-block {
     display: flex;
     align-items: center;
     gap: 14px;
-    max-width: 64%;
+    max-width: 66%;
   }
   .brand-logo {
-    width: 78px;
-    height: 78px;
+    width: 72px;
+    height: 72px;
     object-fit: contain;
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
-    padding: 3px;
     background: #ffffff;
+    flex-shrink: 0;
   }
   .brand-name {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 800;
     color: var(--accent);
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
     margin: 0;
+    line-height: 1.15;
   }
   .brand-tagline {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
-    color: var(--accent);
-    opacity: 0.85;
-    margin: 2px 0 4px 0;
+    color: #0284c7;
+    margin: 3px 0 4px 0;
   }
   .brand-meta {
-    font-size: 9.5px;
-    color: #475569;
-    line-height: 1.4;
+    font-size: 9px;
+    color: #64748b;
+    line-height: 1.45;
   }
   .doc-badge {
     text-align: right;
+    flex-shrink: 0;
   }
   .doc-type {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 800;
     color: var(--accent);
-    letter-spacing: 0.8px;
+    letter-spacing: 0.6px;
     margin: 0;
+    line-height: 1.15;
   }
   .doc-subtitle {
-    font-size: 9.5px;
+    font-size: 9px;
+    font-weight: 600;
     color: #64748b;
-    margin-top: 2px;
+    letter-spacing: 0.4px;
+    margin-top: 3px;
   }
   .doc-number {
-    margin-top: 6px;
+    margin-top: 8px;
     display: inline-block;
-    background: #f8fafc;
+    background: #f1f5f9;
     border: 1.5px solid var(--accent);
     color: var(--accent);
     font-weight: 700;
-    font-size: 11px;
-    padding: 3px 10px;
-    border-radius: 4px;
+    font-size: 10.5px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.3px;
   }
   .info-grid {
     display: flex;
     justify-content: space-between;
-    gap: 18px;
-    margin-bottom: 16px;
+    gap: 16px;
+    margin-bottom: 18px;
   }
   .info-box {
     flex: 1;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    padding: 10px 12px;
+    border-radius: 10px;
+    padding: 12px 14px;
   }
   .info-label {
-    font-size: 9px;
+    font-size: 8.5px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
     color: #64748b;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
   }
   .info-title {
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
     color: #0f172a;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }
   .meta-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 10.5px;
+    font-size: 10px;
   }
   .meta-table td {
-    padding: 2px 0;
+    padding: 2.5px 0;
     vertical-align: top;
   }
   .meta-table td:first-child {
     color: #64748b;
-    width: 115px;
+    width: 96px;
   }
   .meta-table td:last-child {
     font-weight: 600;
@@ -153,31 +178,41 @@ function buildStyles(themeColor: string): string {
   }
   .items-table {
     width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 14px;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
   }
   .items-table th {
     background: var(--accent);
     color: #ffffff;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
-    padding: 7px 8px;
-    border: 1px solid var(--accent);
+    letter-spacing: 0.5px;
+    padding: 9px 10px;
+    text-align: left;
   }
+  .items-table th.text-center { text-align: center; }
+  .items-table th.text-right { text-align: right; }
   .items-table td {
-    padding: 6px 8px;
-    border: 1px solid #e2e8f0;
+    padding: 8px 10px;
+    border-bottom: 1px solid #eef2f6;
     vertical-align: top;
     font-size: 10.5px;
+  }
+  .items-table tbody tr:last-child td {
+    border-bottom: none;
   }
   .section-row td {
     background: #f1f5f9;
     color: var(--accent);
     font-weight: 700;
-    font-size: 10.5px;
-    padding: 6px 8px;
+    font-size: 10px;
+    padding: 7px 10px;
+    letter-spacing: 0.2px;
   }
   .section-subtotal td {
     background: #f8fafc;
@@ -186,7 +221,7 @@ function buildStyles(themeColor: string): string {
     font-size: 10px;
   }
   .item-desc {
-    font-size: 9.5px;
+    font-size: 9.2px;
     color: #64748b;
     margin-top: 2px;
   }
@@ -196,23 +231,26 @@ function buildStyles(themeColor: string): string {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 18px;
-    margin-top: 6px;
+    gap: 20px;
+    margin-top: 4px;
   }
   .left-notes {
     flex: 1;
   }
   .terbilang-box {
     background: #f8fafc;
-    border-left: 3.5px solid var(--accent);
-    padding: 8px 10px;
-    margin-bottom: 10px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
     font-size: 10px;
   }
   .terbilang-label {
-    font-size: 9px;
+    font-size: 8.5px;
     font-weight: 700;
     text-transform: uppercase;
+    letter-spacing: 0.6px;
     color: #64748b;
   }
   .terbilang-text {
@@ -223,25 +261,28 @@ function buildStyles(themeColor: string): string {
   }
   .bank-box {
     background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-left: 3.5px solid var(--accent);
-    border-radius: 6px;
-    padding: 9px 12px;
-    margin-bottom: 10px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #06b6d4;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
     font-size: 10px;
+    line-height: 1.55;
   }
   .bank-title {
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 700;
     color: var(--accent);
     text-transform: uppercase;
-    margin-bottom: 3px;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
   }
   .totals-box {
-    width: 260px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    width: 265px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
     overflow: hidden;
+    flex-shrink: 0;
   }
   .totals-table {
     width: 100%;
@@ -249,8 +290,8 @@ function buildStyles(themeColor: string): string {
     font-size: 10.5px;
   }
   .totals-table td {
-    padding: 6px 10px;
-    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 12px;
+    border-bottom: 1px solid #eef2f6;
   }
   .totals-table tr:last-child td {
     border-bottom: none;
@@ -259,30 +300,30 @@ function buildStyles(themeColor: string): string {
     background: var(--accent);
     color: #ffffff;
     font-weight: 700;
-    font-size: 12px;
-    padding: 8px 10px;
+    font-size: 11.5px;
+    padding: 10px 12px;
   }
   .terms-box {
     margin-top: 10px;
-    font-size: 9.5px;
+    font-size: 9.2px;
     color: #475569;
-    line-height: 1.5;
+    line-height: 1.55;
   }
   .terms-title {
     font-weight: 700;
     color: #1e293b;
     margin-bottom: 3px;
-    font-size: 10px;
+    font-size: 9.5px;
   }
   .signature-section {
-    margin-top: 24px;
+    margin-top: 28px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     page-break-inside: avoid;
   }
   .sig-col {
-    width: 210px;
+    width: 215px;
     text-align: center;
   }
   .sig-image-wrap {
@@ -299,18 +340,18 @@ function buildStyles(themeColor: string): string {
   }
   .sig-line {
     border-top: 1px solid #334155;
-    padding-top: 4px;
+    padding-top: 5px;
     font-weight: 700;
-    font-size: 11px;
+    font-size: 10.5px;
   }
   .sig-role {
-    font-size: 9.5px;
+    font-size: 9px;
     color: #64748b;
   }
   .paid-stamp {
     position: absolute;
-    top: 90px;
-    right: 26px;
+    top: 115px;
+    right: 52px;
     border: 3px solid #16a34a;
     color: #16a34a;
     font-size: 20px;
@@ -323,15 +364,15 @@ function buildStyles(themeColor: string): string {
   }
   .kwitansi-card {
     border: 2px solid var(--accent);
-    border-radius: 10px;
-    padding: 20px 22px;
+    border-radius: 12px;
+    padding: 22px 24px;
     background: #ffffff;
   }
   .kwitansi-row {
     display: flex;
-    padding: 8px 0;
+    padding: 9px 0;
     border-bottom: 1px dashed #cbd5e1;
-    font-size: 11.5px;
+    font-size: 11px;
   }
   .kwitansi-label {
     width: 165px;
@@ -346,20 +387,20 @@ function buildStyles(themeColor: string): string {
   }
   .kwitansi-amount-box {
     display: inline-block;
-    margin-top: 16px;
+    margin-top: 14px;
     background: #f8fafc;
     border: 2px solid var(--accent);
     border-left: 8px solid var(--accent);
     padding: 10px 22px;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 900;
     color: var(--accent);
     letter-spacing: 0.5px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
   .bast-paragraph {
-    font-size: 11px;
-    line-height: 1.6;
+    font-size: 10.5px;
+    line-height: 1.65;
     text-align: justify;
     margin-bottom: 12px;
     color: #1e293b;
@@ -367,8 +408,8 @@ function buildStyles(themeColor: string): string {
   .party-box {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-left: 3.5px solid var(--accent);
-    border-radius: 6px;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
     padding: 10px 14px;
     margin-bottom: 10px;
   }
@@ -382,6 +423,7 @@ function renderBrandHeader(
   docNumber: string
 ): string {
   return `
+    <div class="top-accent-bar"></div>
     <div class="header">
       <div class="brand-block">
         ${company.logo_data ? `<img class="brand-logo" src="${company.logo_data}" alt="Logo" />` : ''}
@@ -478,12 +520,12 @@ export function buildRabHtml(rab: RabDetail, company: CompanyProfile): string {
     <table class="items-table">
       <thead>
         <tr>
-          <th style="width:36px;">No</th>
+          <th style="width:38px;" class="text-center">No</th>
           <th>Uraian Pekerjaan / Spesifikasi</th>
-          <th style="width:52px;">Vol</th>
-          <th style="width:62px;">Satuan</th>
-          <th style="width:110px;" class="text-right">Harga Satuan</th>
-          <th style="width:120px;" class="text-right">Jumlah Harga</th>
+          <th style="width:54px;" class="text-center">Vol</th>
+          <th style="width:66px;" class="text-center">Satuan</th>
+          <th style="width:115px;" class="text-right">Harga Satuan</th>
+          <th style="width:125px;" class="text-right">Jumlah Harga</th>
         </tr>
       </thead>
       <tbody>
@@ -629,12 +671,12 @@ export function buildInvoiceHtml(inv: InvoiceDetail, company: CompanyProfile): s
     <table class="items-table">
       <thead>
         <tr>
-          <th style="width:36px;">No</th>
+          <th style="width:38px;" class="text-center">No</th>
           <th>Deskripsi Item / Tagihan</th>
-          <th style="width:52px;">Qty</th>
-          <th style="width:62px;">Satuan</th>
-          <th style="width:110px;" class="text-right">Harga Satuan</th>
-          <th style="width:120px;" class="text-right">Total</th>
+          <th style="width:54px;" class="text-center">Qty</th>
+          <th style="width:66px;" class="text-center">Satuan</th>
+          <th style="width:115px;" class="text-right">Harga Satuan</th>
+          <th style="width:125px;" class="text-right">Total</th>
         </tr>
       </thead>
       <tbody>
@@ -864,7 +906,7 @@ export function buildSuratJalanHtml(doc: DeliveryDetail, company: CompanyProfile
     <table class="items-table">
       <thead>
         <tr>
-          <th style="width:36px;">No</th>
+          <th style="width:38px;" class="text-center">No</th>
           <th>Nama Barang / Perangkat &amp; Spesifikasi</th>
           <th style="width:60px;" class="text-center">Qty</th>
           <th style="width:68px;" class="text-center">Satuan</th>
@@ -978,7 +1020,7 @@ export function buildBastHtml(doc: DeliveryDetail, company: CompanyProfile): str
     <table class="items-table">
       <thead>
         <tr>
-          <th style="width:36px;">No</th>
+          <th style="width:38px;" class="text-center">No</th>
           <th>Uraian Pekerjaan / Perangkat Diserahkan</th>
           <th style="width:56px;" class="text-center">Qty</th>
           <th style="width:66px;" class="text-center">Satuan</th>
