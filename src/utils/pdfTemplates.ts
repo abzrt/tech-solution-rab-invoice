@@ -6,6 +6,7 @@ import type {
   RabDetail,
 } from '../types/models';
 import { formatDateId, formatNumber, formatRupiah, terbilangRupiah } from './format';
+import { OFFICIAL_TECH_SOLUTION_LOGO } from '../assets/officialLogo';
 
 function esc(str: string | null | undefined): string {
   return String(str || '')
@@ -426,7 +427,7 @@ function renderBrandHeader(
     <div class="top-accent-bar"></div>
     <div class="header">
       <div class="brand-block">
-        ${company.logo_data ? `<img class="brand-logo" src="${company.logo_data}" alt="Logo" />` : ''}
+        <img class="brand-logo" src="${OFFICIAL_TECH_SOLUTION_LOGO}" alt="TECH SOLUTION Logo" />
         <div>
           <h1 class="brand-name">${esc(company.name)}</h1>
           ${company.tagline ? `<div class="brand-tagline">${esc(company.tagline)}</div>` : ''}

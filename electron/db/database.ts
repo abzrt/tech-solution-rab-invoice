@@ -281,7 +281,7 @@ function seedDefaults(): void {
       'TECH SOLUTION',
       OFFICIAL_TECH_SOLUTION_LOGO,
     ]);
-  } else if (!profile.logo_data || profile.logo_data.startsWith('data:image/svg+xml')) {
+  } else if (profile.logo_data !== OFFICIAL_TECH_SOLUTION_LOGO) {
     run('UPDATE company_profile SET logo_data = ? WHERE id = 1', [OFFICIAL_TECH_SOLUTION_LOGO]);
   }
 

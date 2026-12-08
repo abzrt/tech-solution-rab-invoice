@@ -4,15 +4,16 @@ import {
   Database,
   Download,
   Image as ImageIcon,
+  Lock,
   Palette,
   Save,
-  Sparkles,
   Trash2,
   Upload,
 } from 'lucide-react';
 import type { CompanyProfile, DbInfo } from '../types/models';
 import { formatBytes } from '../utils/format';
-import { buildDefaultTechSolutionLogo, PDF_THEME_PRESETS } from '../utils/defaultLogo';
+import { PDF_THEME_PRESETS } from '../utils/defaultLogo';
+import { OFFICIAL_TECH_SOLUTION_LOGO } from '../assets/officialLogo';
 
 interface SettingsPageProps {
   onToast: (msg: string, type?: 'success' | 'error') => void;
@@ -56,7 +57,7 @@ export default function SettingsPage({ onToast, onCompanyUpdated }: SettingsPage
     }
   };
 
-  const handlePickImage = async (field: 'logo_data' | 'avatar_data' | 'signature_data') => {
+  const handlePickImage = async (field: 'avatar_data' | 'signature_data') => {
     const res = await window.api.pickImage();
     if (!res.canceled && res.dataUrl) {
       setForm({ ...form, [field]: res.dataUrl });
@@ -198,41 +199,24 @@ export default function SettingsPage({ onToast, onCompanyUpdated }: SettingsPage
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-2">
               <label className="block text-xs font-semibold text-slate-700">
-                Logo TECH SOLUTION (Kiri Atas &amp; Kop PDF)
+                Logo TECH SOLUTION (Default Resmi)
               </label>
               <div className="flex items-center gap-3">
-                <div className="w-20 h-20 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center overflow-hidden shrink-0">
-                  {form.logo_data ? (
-                    <img
-                      src={form.logo_data}
-                      alt="Logo"
-                      className="max-w-full max-h-full object-contain"
-                    />
-                  ) : (
-                    <span className="text-[11px] text-slate-400">Belum ada</span>
-                  )}
+                <div className="w-20 h-20 rounded-xl border border-slate-200 bg-white p-1 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                  <img
+                    src={OFFICIAL_TECH_SOLUTION_LOGO}
+                    alt="Logo TECH SOLUTION"
+                    className="max-w-full max-h-full object-contain"
+                  />
                 </div>
-                <div className="flex flex-col gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => handlePickImage('logo_data')}
-                    className="px-3 py-1.5 text-xs font-medium bg-brand-50 text-brand-700 hover:bg-brand-100 rounded-lg border border-brand-200"
-                  >
-                    Upload Logo
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setForm({
-                        ...form,
-                        logo_data: buildDefaultTechSolutionLogo(form.pdf_theme_color || '#1e3a8a'),
-                      })
-                    }
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg"
-                  >
-                    <Sparkles className="w-3 h-3" />
-                    Logo Default
-                  </button>
+                <div className="space-y-1">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+                    <Lock className="w-3 h-3 text-slate-500" />
+                    Logo Tetap
+                  </span>
+                  <p className="text-[11px] text-slate-500 leading-snug">
+                    Logo resmi TECH SOLUTION terkunci otomatis untuk aplikasi &amp; kop PDF.
+                  </p>
                 </div>
               </div>
             </div>

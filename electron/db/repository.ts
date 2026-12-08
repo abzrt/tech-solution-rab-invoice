@@ -1,4 +1,5 @@
 import { persistDatabase, queryAll, queryOne, run } from './database';
+import { OFFICIAL_TECH_SOLUTION_LOGO } from '../assets/officialLogo';
 
 function padNumber(n: number, len = 4): string {
   return String(n).padStart(len, '0');
@@ -69,7 +70,7 @@ export function updateCompanyProfile(data: Record<string, unknown>) {
       String(data.bank_account_holder || ''),
       String(data.signer_name || ''),
       String(data.signer_title || ''),
-      String(data.logo_data || ''),
+      OFFICIAL_TECH_SOLUTION_LOGO,
       String(data.avatar_data || ''),
       String(data.signature_data || ''),
       String(data.rab_prefix || 'RAB/TS'),

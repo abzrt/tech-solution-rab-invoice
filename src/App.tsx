@@ -85,15 +85,15 @@ export default function App() {
     <div className="min-h-screen h-screen flex flex-col overflow-hidden ambient-canvas text-[#141517]">
       {/* Top Floating Pill Navigation Bar (Dribbble 23876744 Architecture) */}
       <header className="shrink-0 h-[72px] px-7 flex items-center justify-between gap-4 z-30">
-        {/* Left: Brand Logo + Wordmark */}
+        {/* Left: Brand Logo + Wordmark (Locked Official TECH SOLUTION Logo) */}
         <button
           onClick={() => navigate('dashboard')}
           className="flex items-center gap-2.5 group focus:outline-none"
         >
           <img
-            src={company?.logo_data || OFFICIAL_TECH_SOLUTION_LOGO}
+            src={OFFICIAL_TECH_SOLUTION_LOGO}
             alt="TECH SOLUTION"
-            className="w-9 h-9 rounded-full object-contain bg-white p-0.5 border border-[#E5E7EB] shadow-sm group-hover:scale-105 transition-transform"
+            className="w-10 h-10 rounded-xl object-contain bg-white p-0.5 border border-[#E5E7EB] shadow-sm group-hover:scale-105 transition-transform"
           />
           <div className="text-left leading-tight">
             <div className="text-[15px] font-semibold tracking-tight text-[#141517]">
