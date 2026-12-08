@@ -7,12 +7,14 @@
   "files": [
     "dist/**/*",
     "dist-electron/**/*",
+    "build/icon.png",
     "node_modules/sql.js/dist/sql-wasm.wasm"
   ],
   "asarUnpack": [
     "node_modules/sql.js/dist/sql-wasm.wasm"
   ],
   "win": {
+    "icon": "build/icon.ico",
     "signAndEditExecutable": false,
     "target": [
       {

@@ -15,12 +15,14 @@ let mainWindow: BrowserWindow | null = null;
 const isDev = !app.isPackaged;
 
 function createWindow() {
+  const iconPath = path.join(__dirname, '..', 'build', 'icon.png');
   mainWindow = new BrowserWindow({
     width: 1360,
     height: 860,
     minWidth: 1080,
     minHeight: 680,
     title: 'TECH SOLUTION — RAB & Invoice Manager',
+    icon: fs.existsSync(iconPath) ? iconPath : undefined,
     backgroundColor: '#f8fafc',
     show: false,
     webPreferences: {

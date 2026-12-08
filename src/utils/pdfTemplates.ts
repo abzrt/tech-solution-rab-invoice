@@ -41,22 +41,26 @@ function buildStyles(themeColor: string): string {
   .header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     padding-bottom: 14px;
-    border-bottom: 2.5px solid var(--accent);
-    margin-bottom: 16px;
+    border-bottom: 3px solid var(--accent);
+    box-shadow: 0 2px 0 0 #06b6d4;
+    margin-bottom: 18px;
   }
   .brand-block {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    max-width: 62%;
+    align-items: center;
+    gap: 14px;
+    max-width: 64%;
   }
   .brand-logo {
-    max-width: 72px;
-    max-height: 72px;
+    width: 78px;
+    height: 78px;
     object-fit: contain;
-    border-radius: 6px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    padding: 3px;
+    background: #ffffff;
   }
   .brand-name {
     font-size: 20px;

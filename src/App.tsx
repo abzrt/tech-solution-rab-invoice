@@ -78,24 +78,30 @@ export default function App() {
   return (
     <div className="flex h-screen overflow-hidden bg-slate-100">
       {/* Sidebar */}
-      <aside className="w-64 bg-slate-900 text-slate-200 flex flex-col shrink-0 border-r border-slate-800">
-        <div className="px-5 py-5 border-b border-slate-800 flex items-center gap-3">
-          {company?.logo_data ? (
-            <img
-              src={company.logo_data}
-              alt="Logo"
-              className="w-9 h-9 rounded-lg object-contain bg-white p-1"
-            />
-          ) : (
-            <div className="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center shrink-0">
-              <Cpu className="w-5 h-5" />
-            </div>
-          )}
+      <aside className="w-64 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-slate-200 flex flex-col shrink-0 border-r border-slate-800 relative">
+        <div className="h-1 w-full bg-gradient-to-r from-cyan-400 via-blue-600 to-violet-600" />
+        <div className="px-4 py-4 border-b border-slate-800/80 flex items-center gap-3">
+          <div className="relative shrink-0">
+            <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-tr from-cyan-400 via-blue-500 to-violet-500 opacity-75 blur-[2px]" />
+            {company?.logo_data ? (
+              <img
+                src={company.logo_data}
+                alt="TECH SOLUTION Logo"
+                className="relative w-12 h-12 rounded-xl object-contain bg-white p-1 shadow-md"
+              />
+            ) : (
+              <div className="relative w-12 h-12 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+                <Cpu className="w-6 h-6" />
+              </div>
+            )}
+          </div>
           <div className="min-w-0">
-            <div className="font-extrabold text-sm tracking-wide text-white truncate">
+            <div className="font-black text-sm tracking-wider bg-gradient-to-r from-cyan-300 via-white to-indigo-200 bg-clip-text text-transparent truncate">
               {company?.name || 'TECH SOLUTION'}
             </div>
-            <div className="text-[11px] text-slate-400 truncate">RAB &amp; Invoice Manager</div>
+            <div className="text-[11px] text-cyan-300/80 font-medium truncate">
+              RAB &amp; Invoice Manager
+            </div>
           </div>
         </div>
 
