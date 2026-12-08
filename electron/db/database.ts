@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS company_profile (
   signer_name TEXT NOT NULL DEFAULT 'Direktur TECH SOLUTION',
   signer_title TEXT NOT NULL DEFAULT 'Pimpinan / Direktur',
   logo_data TEXT NOT NULL DEFAULT '',
+  avatar_data TEXT NOT NULL DEFAULT '',
   signature_data TEXT NOT NULL DEFAULT '',
   rab_prefix TEXT NOT NULL DEFAULT 'RAB/TS',
   invoice_prefix TEXT NOT NULL DEFAULT 'INV/TS',
@@ -258,6 +259,7 @@ export async function initDatabase(): Promise<void> {
 function runMigrations(): void {
   const cols = queryAll<{ name: string }>('PRAGMA table_info(company_profile)').map((c) => c.name);
   const additions: Array<[string, string]> = [
+    ['avatar_data', "TEXT NOT NULL DEFAULT ''"],
     ['sj_prefix', "TEXT NOT NULL DEFAULT 'SJ/TS'"],
     ['bast_prefix', "TEXT NOT NULL DEFAULT 'BAST/TS'"],
     ['kwitansi_prefix', "TEXT NOT NULL DEFAULT 'KWT/TS'"],

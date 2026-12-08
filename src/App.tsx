@@ -13,6 +13,8 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { CompanyProfile } from './types/models';
+import { OFFICIAL_TECH_SOLUTION_LOGO } from './assets/officialLogo';
+import { AvatarCircle } from './components/UiPrimitives';
 import DashboardPage from './pages/DashboardPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ClientsPage from './pages/ClientsPage';
@@ -88,17 +90,11 @@ export default function App() {
           onClick={() => navigate('dashboard')}
           className="flex items-center gap-2.5 group focus:outline-none"
         >
-          {company?.logo_data ? (
-            <img
-              src={company.logo_data}
-              alt="TECH SOLUTION"
-              className="w-9 h-9 rounded-full object-contain bg-white p-0.5 border border-[#E5E7EB] shadow-sm group-hover:scale-105 transition-transform"
-            />
-          ) : (
-            <div className="w-9 h-9 rounded-full bg-[#232528] text-[#DDF730] flex items-center justify-center font-bold text-xs">
-              TS
-            </div>
-          )}
+          <img
+            src={company?.logo_data || OFFICIAL_TECH_SOLUTION_LOGO}
+            alt="TECH SOLUTION"
+            className="w-9 h-9 rounded-full object-contain bg-white p-0.5 border border-[#E5E7EB] shadow-sm group-hover:scale-105 transition-transform"
+          />
           <div className="text-left leading-tight">
             <div className="text-[15px] font-semibold tracking-tight text-[#141517]">
               {company?.name || 'TECH SOLUTION'}
@@ -207,19 +203,17 @@ export default function App() {
           </button>
           <button
             onClick={() => navigate('settings')}
-            title={company?.signer_name || 'TECH SOLUTION'}
-            className="w-10 h-10 rounded-full bg-white border border-[#E5E7EB] overflow-hidden p-0.5 shadow-sm hover:ring-2 hover:ring-[#DDF730] transition-all"
+            title={`Foto Profil — ${company?.signer_name || 'Pengaturan'}`}
+            className="w-10 h-10 rounded-full bg-white border border-[#E5E7EB] overflow-hidden shadow-sm hover:ring-2 hover:ring-[#DDF730] transition-all flex items-center justify-center"
           >
-            {company?.logo_data ? (
+            {company?.avatar_data ? (
               <img
-                src={company.logo_data}
-                alt="Profile"
-                className="w-full h-full object-contain rounded-full"
+                src={company.avatar_data}
+                alt="Foto Profil"
+                className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full rounded-full bg-[#232528] text-white text-xs font-bold flex items-center justify-center">
-                TS
-              </div>
+              <AvatarCircle name={company?.signer_name || 'TS'} size="lg" />
             )}
           </button>
         </div>

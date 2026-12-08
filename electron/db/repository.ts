@@ -50,7 +50,7 @@ export function updateCompanyProfile(data: Record<string, unknown>) {
     `UPDATE company_profile SET
       name = ?, tagline = ?, address = ?, phone = ?, email = ?, website = ?, npwp = ?,
       bank_name = ?, bank_account_number = ?, bank_account_holder = ?,
-      signer_name = ?, signer_title = ?, logo_data = ?, signature_data = ?,
+      signer_name = ?, signer_title = ?, logo_data = ?, avatar_data = ?, signature_data = ?,
       rab_prefix = ?, invoice_prefix = ?, sj_prefix = ?, bast_prefix = ?, kwitansi_prefix = ?,
       pdf_theme_color = ?, default_tax_rate = ?,
       default_rab_terms = ?, default_invoice_terms = ?,
@@ -70,6 +70,7 @@ export function updateCompanyProfile(data: Record<string, unknown>) {
       String(data.signer_name || ''),
       String(data.signer_title || ''),
       String(data.logo_data || ''),
+      String(data.avatar_data || ''),
       String(data.signature_data || ''),
       String(data.rab_prefix || 'RAB/TS'),
       String(data.invoice_prefix || 'INV/TS'),

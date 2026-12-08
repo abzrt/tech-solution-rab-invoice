@@ -56,7 +56,7 @@ export default function SettingsPage({ onToast, onCompanyUpdated }: SettingsPage
     }
   };
 
-  const handlePickImage = async (field: 'logo_data' | 'signature_data') => {
+  const handlePickImage = async (field: 'logo_data' | 'avatar_data' | 'signature_data') => {
     const res = await window.api.pickImage();
     if (!res.canceled && res.dataUrl) {
       setForm({ ...form, [field]: res.dataUrl });
@@ -188,20 +188,20 @@ export default function SettingsPage({ onToast, onCompanyUpdated }: SettingsPage
           </div>
         </div>
 
-        {/* Logo & Signature */}
+        {/* Logo, Profile Avatar & Signature */}
         <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-800 pb-2 border-b border-slate-100">
             <ImageIcon className="w-4 h-4 text-brand-600" />
-            Logo, Tanda Tangan / Stempel &amp; Penandatangan
+            Logo Perusahaan, Foto Profil &amp; Tanda Tangan / Stempel
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-2">
               <label className="block text-xs font-semibold text-slate-700">
-                Logo TECH SOLUTION (PNG / JPG)
+                Logo TECH SOLUTION (Kiri Atas &amp; Kop PDF)
               </label>
-              <div className="flex items-center gap-4">
-                <div className="w-24 h-24 rounded-lg border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center overflow-hidden">
+              <div className="flex items-center gap-3">
+                <div className="w-20 h-20 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center overflow-hidden shrink-0">
                   {form.logo_data ? (
                     <img
                       src={form.logo_data}
@@ -212,13 +212,13 @@ export default function SettingsPage({ onToast, onCompanyUpdated }: SettingsPage
                     <span className="text-[11px] text-slate-400">Belum ada</span>
                   )}
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1.5">
                   <button
                     type="button"
                     onClick={() => handlePickImage('logo_data')}
                     className="px-3 py-1.5 text-xs font-medium bg-brand-50 text-brand-700 hover:bg-brand-100 rounded-lg border border-brand-200"
                   >
-                    Upload Logo Custom
+                    Upload Logo
                   </button>
                   <button
                     type="button"
@@ -228,18 +228,46 @@ export default function SettingsPage({ onToast, onCompanyUpdated }: SettingsPage
                         logo_data: buildDefaultTechSolutionLogo(form.pdf_theme_color || '#1e3a8a'),
                       })
                     }
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg"
                   >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    Logo Default TECH SOLUTION
+                    <Sparkles className="w-3 h-3" />
+                    Logo Default
                   </button>
-                  {form.logo_data && (
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-xs font-semibold text-slate-700">
+                Foto Profil (Avatar Pojok Kanan Atas)
+              </label>
+              <div className="flex items-center gap-3">
+                <div className="w-20 h-20 rounded-full border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center overflow-hidden shrink-0">
+                  {form.avatar_data ? (
+                    <img
+                      src={form.avatar_data}
+                      alt="Foto Profil"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-[11px] text-slate-400 text-center px-2">Default Inisial</span>
+                  )}
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => handlePickImage('avatar_data')}
+                    className="px-3 py-1.5 text-xs font-medium bg-[#232528] text-white hover:bg-[#141517] rounded-lg"
+                  >
+                    Ganti Foto Profil
+                  </button>
+                  {form.avatar_data && (
                     <button
                       type="button"
-                      onClick={() => setForm({ ...form, logo_data: '' })}
+                      onClick={() => setForm({ ...form, avatar_data: '' })}
                       className="inline-flex items-center gap-1 text-xs text-rose-600 hover:underline"
                     >
-                      <Trash2 className="w-3.5 h-3.5" /> Hapus Logo
+                      <Trash2 className="w-3.5 h-3.5" /> Hapus Foto
                     </button>
                   )}
                 </div>
@@ -248,10 +276,10 @@ export default function SettingsPage({ onToast, onCompanyUpdated }: SettingsPage
 
             <div className="space-y-2">
               <label className="block text-xs font-semibold text-slate-700">
-                Tanda Tangan &amp; Stempel Digital (PNG Transparan disarankan)
+                Tanda Tangan &amp; Stempel (PNG)
               </label>
-              <div className="flex items-center gap-4">
-                <div className="w-36 h-24 rounded-lg border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center overflow-hidden">
+              <div className="flex items-center gap-3">
+                <div className="w-24 h-20 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center overflow-hidden shrink-0">
                   {form.signature_data ? (
                     <img
                       src={form.signature_data}
@@ -262,13 +290,13 @@ export default function SettingsPage({ onToast, onCompanyUpdated }: SettingsPage
                     <span className="text-[11px] text-slate-400">Belum ada</span>
                   )}
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1.5">
                   <button
                     type="button"
                     onClick={() => handlePickImage('signature_data')}
                     className="px-3 py-1.5 text-xs font-medium bg-brand-50 text-brand-700 hover:bg-brand-100 rounded-lg border border-brand-200"
                   >
-                    Pilih Gambar TTD/Stempel
+                    Upload TTD
                   </button>
                   {form.signature_data && (
                     <button

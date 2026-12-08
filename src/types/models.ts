@@ -13,6 +13,7 @@ export interface CompanyProfile {
   signer_name: string;
   signer_title: string;
   logo_data: string;
+  avatar_data: string;
   signature_data: string;
   rab_prefix: string;
   invoice_prefix: string;
