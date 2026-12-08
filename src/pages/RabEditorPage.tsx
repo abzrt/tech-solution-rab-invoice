@@ -371,22 +371,22 @@ export default function RabEditorPage({
   return (
     <div className="space-y-6 pb-10">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20 bg-slate-100/95 backdrop-blur py-3 -mx-6 px-6 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20 bg-[#F8F9FB]/90 backdrop-blur-md py-3 -mx-2 px-2 border-b border-[#E6E9EF]">
         <div className="flex items-center gap-3">
           <button
             onClick={() => onNavigate('rabs')}
-            className="p-2 rounded-lg bg-white border border-slate-300 text-slate-600 hover:bg-slate-50"
+            className="w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#141517] hover:bg-slate-50 flex items-center justify-center"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-lg font-bold text-slate-900">
+              <h1 className="text-xl font-medium tracking-tight text-[#141517]">
                 {currentId ? `Edit RAB — ${rabNumber}` : 'Buat RAB Baru'}
               </h1>
               <StatusBadge status={status} />
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#6E7480]">
               Susun rincian barang &amp; jasa per kategori, lalu export PDF atau konversi ke Invoice.
             </p>
           </div>
@@ -396,7 +396,7 @@ export default function RabEditorPage({
           <button
             type="button"
             onClick={handlePreviewPdf}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-white border border-[#E5E7EB] text-[#141517] hover:bg-slate-50 text-xs font-medium shadow-sm"
           >
             <FileDown className="w-4 h-4" />
             Preview &amp; PDF
@@ -404,7 +404,7 @@ export default function RabEditorPage({
           <button
             type="button"
             onClick={handleOpenConvert}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium shadow-sm"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#DDF730] hover:brightness-95 text-[#141517] text-xs font-semibold shadow-sm"
           >
             <Receipt className="w-4 h-4" />
             Konversi ke Invoice
@@ -413,9 +413,9 @@ export default function RabEditorPage({
             type="button"
             disabled={saving}
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-[#232528] hover:bg-[#141517] text-white text-xs font-semibold shadow-sm disabled:opacity-50"
           >
-            <Save className="w-4 h-4" />
+            <Save className="w-4 h-4 text-[#DDF730]" />
             {saving ? 'Menyimpan...' : 'Simpan RAB'}
           </button>
         </div>

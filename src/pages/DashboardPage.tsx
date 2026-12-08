@@ -1,17 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import {
-  AlertCircle,
   ArrowRight,
+  ArrowUpRight,
   Briefcase,
-  CheckCircle2,
+  FilePlus2,
   FileSpreadsheet,
-  Plus,
   Receipt,
-  Wallet,
+  Truck,
 } from 'lucide-react';
 import type { DashboardStats } from '../types/models';
-import { formatDateId, formatRupiah } from '../utils/format';
-import { StatusBadge } from '../components/UiPrimitives';
+import { formatDateId, formatNumber, formatRupiah } from '../utils/format';
+import { AvatarCircle, StatusBadge } from '../components/UiPrimitives';
 
 interface DashboardPageProps {
   onNavigate: (route: string, params?: Record<string, unknown>) => void;
@@ -21,216 +20,165 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const load = async () => {
-    setLoading(true);
-    try {
-      const data = await window.api.getDashboardStats();
-      setStats(data);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    load();
+    window.api
+      .getDashboardStats()
+      .then(setStats)
+      .finally(() => setLoading(false));
   }, []);
 
   if (loading || !stats) {
-    return (
-      <div className="p-8 text-sm text-slate-500">Memuat ringkasan TECH SOLUTION...</div>
-    );
+    return <div className="p-8 text-sm text-[#6E7480]">Memuat ringkasan TECH SOLUTION...</div>;
   }
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Header Row */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Ringkasan pekerjaan, penawaran RAB, dan status penagihan Invoice TECH SOLUTION.
+          <h1 className="text-[36px] leading-none font-normal tracking-[-0.025em] text-[#141517]">
+            Dashboard
+          </h1>
+          <p className="text-xs text-[#6E7480] mt-2">
+            Ringkasan pekerjaan, penawaran RAB, dan status penagihan TECH SOLUTION.
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={() => onNavigate('rab-editor', { id: null })}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#232528] hover:bg-[#141517] text-white text-xs font-semibold shadow-sm transition-all"
           >
-            <Plus className="w-4 h-4" />
+            <FilePlus2 className="w-4 h-4 text-[#DDF730]" />
             Buat RAB Baru
           </button>
           <button
             onClick={() => onNavigate('invoice-detail', { id: null })}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-medium shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-white hover:bg-slate-50 border border-[#E5E7EB] text-xs font-medium text-[#141517] shadow-sm"
           >
-            <Receipt className="w-4 h-4" />
-            Buat Invoice Mandiri
+            <Receipt className="w-4 h-4 text-[#4B5563]" />
+            Buat Invoice Baru
           </button>
         </div>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Pekerjaan Aktif
-            </span>
-            <div className="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
-              <Briefcase className="w-5 h-5" />
+      {/* Bento KPI Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-8 bg-[#EEF2F7]/85 rounded-[26px] p-6 border border-white/80 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div>
+            <div className="text-xs font-medium text-[#6E7480]">RAB Disetujui</div>
+            <div className="mt-2 flex items-baseline gap-1.5">
+              <span className="text-base text-[#8C939E]">Rp</span>
+              <span className="text-[26px] font-normal text-[#141517]">
+                {formatNumber(stats.approved_rab_total)}
+              </span>
+            </div>
+            <div className="text-[11px] text-[#6E7480] mt-1">
+              {stats.approved_rab_count} dokumen ACC
             </div>
           </div>
-          <div className="mt-3 text-2xl font-bold text-slate-900">{stats.active_projects}</div>
-          <p className="text-xs text-slate-500 mt-1">{stats.total_clients} klien terdaftar</p>
+
+          <div>
+            <div className="text-xs font-medium text-[#6E7480]">Pembayaran Masuk</div>
+            <div className="mt-2 flex items-baseline gap-1.5">
+              <span className="text-base text-[#8C939E]">Rp</span>
+              <span className="text-[26px] font-normal text-[#141517]">
+                {formatNumber(stats.total_paid)}
+              </span>
+            </div>
+            <div className="text-[11px] text-[#6E7480] mt-1">
+              dari {formatRupiah(stats.total_invoiced)}
+            </div>
+          </div>
+
+          <div>
+            <div className="text-xs font-medium text-[#6E7480]">Sisa Piutang</div>
+            <div className="mt-2 flex items-baseline gap-1.5">
+              <span className="text-base text-[#8C939E]">Rp</span>
+              <span className="text-[26px] font-normal text-[#141517]">
+                {formatNumber(stats.total_receivables)}
+              </span>
+            </div>
+            <div className="text-[11px] text-[#6E7480] mt-1">
+              {stats.overdue_invoices.length} invoice menunggu
+            </div>
+          </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              RAB Disetujui
-            </span>
-            <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <FileSpreadsheet className="w-5 h-5" />
+        <div className="lg:col-span-4 bg-[#232528] rounded-[26px] p-6 text-white flex flex-col justify-between">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="text-xs text-[#9CA3AF]">Pekerjaan Aktif</div>
+              <div className="mt-1 flex items-baseline gap-2">
+                <span className="text-3xl font-normal text-white">{stats.active_projects}</span>
+                <span className="text-xs text-[#9CA3AF]">proyek • {stats.total_clients} klien</span>
+              </div>
             </div>
+            <button
+              onClick={() => onNavigate('projects')}
+              className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-[#DDF730]"
+            >
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
           </div>
-          <div className="mt-3 text-2xl font-bold text-slate-900">
-            {formatRupiah(stats.approved_rab_total)}
-          </div>
-          <p className="text-xs text-slate-500 mt-1">
-            {stats.approved_rab_count} dokumen RAB disetujui
-          </p>
-        </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Total Pembayaran Masuk
-            </span>
-            <div className="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
-              <CheckCircle2 className="w-5 h-5" />
-            </div>
+          <div className="flex flex-wrap items-center gap-2 pt-4">
+            <button
+              onClick={() => onNavigate('deliveries')}
+              className="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium inline-flex items-center gap-1.5"
+            >
+              <Truck className="w-3.5 h-3.5 text-[#DDF730]" /> Surat Jalan &amp; BAST
+            </button>
+            <button
+              onClick={() => onNavigate('invoices')}
+              className="px-3.5 py-2 rounded-full bg-[#DDF730] text-[#141517] text-xs font-semibold inline-flex items-center gap-1"
+            >
+              Kelola Invoice <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
-          <div className="mt-3 text-2xl font-bold text-emerald-700">
-            {formatRupiah(stats.total_paid)}
-          </div>
-          <p className="text-xs text-slate-500 mt-1">
-            Dari total tagihan {formatRupiah(stats.total_invoiced)}
-          </p>
-        </div>
-
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Sisa Piutang (Belum Lunas)
-            </span>
-            <div className="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-              <Wallet className="w-5 h-5" />
-            </div>
-          </div>
-          <div className="mt-3 text-2xl font-bold text-amber-700">
-            {formatRupiah(stats.total_receivables)}
-          </div>
-          <p className="text-xs text-slate-500 mt-1">
-            {stats.overdue_invoices.length} invoice menunggu pelunasan
-          </p>
         </div>
       </div>
 
-      {/* Overdue / Pending Invoices Alert */}
-      {stats.overdue_invoices.length > 0 && (
-        <div className="bg-white rounded-xl border border-amber-200 shadow-sm overflow-hidden">
-          <div className="px-5 py-3.5 bg-amber-50/70 border-b border-amber-200 flex items-center justify-between">
-            <div className="flex items-center gap-2 text-amber-900 font-semibold text-sm">
-              <AlertCircle className="w-4 h-4 text-amber-600" />
-              Tagihan Menunggu Pembayaran / Jatuh Tempo
+      {/* Recent Lists in Dark & Slate-Blue Bento Panels */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="bg-[#232528] rounded-[26px] p-5 text-white space-y-3">
+          <div className="flex items-center justify-between px-2">
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <FileSpreadsheet className="w-4 h-4 text-[#DDF730]" />
+              RAB Terbaru
             </div>
             <button
-              onClick={() => onNavigate('invoices')}
-              className="text-xs font-medium text-amber-800 hover:underline inline-flex items-center gap-1"
-            >
-              Lihat Semua Invoice <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <div className="divide-y divide-slate-100">
-            {stats.overdue_invoices.map((inv) => (
-              <div
-                key={inv.id}
-                onClick={() => onNavigate('invoice-detail', { id: inv.id })}
-                className="px-5 py-3 flex items-center justify-between hover:bg-slate-50 cursor-pointer transition-colors"
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-slate-900">
-                      {inv.invoice_number}
-                    </span>
-                    <StatusBadge status={inv.status} />
-                    <span className="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">
-                      {inv.billing_type}
-                    </span>
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">
-                    {inv.client_name} • {inv.title} • Jatuh tempo: {formatDateId(inv.due_date)}
-                  </div>
-                </div>
-                <div className="text-right">
-                  <div className="text-sm font-bold text-slate-900">
-                    {formatRupiah(inv.remaining_amount)}
-                  </div>
-                  <div className="text-[11px] text-slate-500">
-                    dari {formatRupiah(inv.grand_total)}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Recent RAB & Recent Invoices */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-900">RAB Terbaru</h2>
-            <button
               onClick={() => onNavigate('rabs')}
-              className="text-xs font-medium text-brand-600 hover:underline inline-flex items-center gap-1"
+              className="text-xs text-[#DDF730] hover:underline inline-flex items-center gap-1"
             >
               Semua RAB <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
+
           {stats.recent_rabs.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">
-              Belum ada RAB. Klik <strong>Buat RAB Baru</strong> untuk memulai.
+            <div className="py-10 text-center text-xs text-[#8E95A0]">
+              Belum ada RAB dibuat.
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="space-y-2">
               {stats.recent_rabs.map((rab) => (
                 <div
                   key={rab.id}
                   onClick={() => onNavigate('rab-editor', { id: rab.id })}
-                  className="px-5 py-3.5 hover:bg-slate-50 cursor-pointer flex items-center justify-between transition-colors"
+                  className="rounded-full bg-[#2D3034] hover:bg-[#363A40] px-4 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition-colors"
                 >
-                  <div className="min-w-0 pr-4">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold text-slate-900 truncate">
-                        {rab.rab_number}
-                      </span>
-                      <StatusBadge status={rab.status} />
-                    </div>
-                    <div className="text-xs text-slate-600 truncate mt-0.5">{rab.title}</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">
-                      {rab.client_name} • {formatDateId(rab.issue_date)}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <AvatarCircle name={rab.client_name} size="sm" />
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold truncate">{rab.rab_number}</div>
+                      <div className="text-[11px] text-[#8E95A0] truncate">
+                        {rab.client_name} • {rab.title}
+                      </div>
                     </div>
                   </div>
-                  <div className="text-right shrink-0">
-                    <div className="text-sm font-bold text-slate-900">
-                      {formatRupiah(rab.grand_total)}
-                    </div>
-                    {(rab.invoice_count || 0) > 0 && (
-                      <div className="text-[11px] text-emerald-600 font-medium">
-                        {rab.invoice_count} Invoice terbit
-                      </div>
-                    )}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <StatusBadge status={rab.status} variant="dark" />
+                    <span className="text-xs font-semibold">{formatRupiah(rab.grand_total)}</span>
                   </div>
                 </div>
               ))}
@@ -238,45 +186,44 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
           )}
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-900">Invoice Terbaru</h2>
+        <div className="bg-[#829CAE] rounded-[26px] p-5 text-white space-y-3">
+          <div className="flex items-center justify-between px-2">
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <Briefcase className="w-4 h-4 text-[#DDF730]" />
+              Invoice Terbaru
+            </div>
             <button
               onClick={() => onNavigate('invoices')}
-              className="text-xs font-medium text-brand-600 hover:underline inline-flex items-center gap-1"
+              className="text-xs text-[#DDF730] hover:underline inline-flex items-center gap-1"
             >
               Semua Invoice <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
+
           {stats.recent_invoices.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">
-              Belum ada Invoice. Konversi dari RAB atau buat Invoice baru.
+            <div className="py-10 text-center text-xs text-white/75">
+              Belum ada Invoice diterbitkan.
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="space-y-2">
               {stats.recent_invoices.map((inv) => (
                 <div
                   key={inv.id}
                   onClick={() => onNavigate('invoice-detail', { id: inv.id })}
-                  className="px-5 py-3.5 hover:bg-slate-50 cursor-pointer flex items-center justify-between transition-colors"
+                  className="rounded-full bg-white/15 hover:bg-white/25 px-4 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition-colors"
                 >
-                  <div className="min-w-0 pr-4">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold text-slate-900 truncate">
-                        {inv.invoice_number}
-                      </span>
-                      <StatusBadge status={inv.status} />
-                    </div>
-                    <div className="text-xs text-slate-600 truncate mt-0.5">{inv.title}</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">
-                      {inv.client_name} • {formatDateId(inv.issue_date)}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <AvatarCircle name={inv.client_name} size="sm" ring />
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold truncate">{inv.invoice_number}</div>
+                      <div className="text-[11px] text-white/75 truncate">
+                        {inv.client_name} • {formatDateId(inv.due_date)}
+                      </div>
                     </div>
                   </div>
-                  <div className="text-right shrink-0">
-                    <div className="text-sm font-bold text-slate-900">
-                      {formatRupiah(inv.grand_total)}
-                    </div>
-                    <div className="text-[11px] text-slate-500">{inv.billing_type}</div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <StatusBadge status={inv.status} variant="selected" />
+                    <span className="text-xs font-semibold">{formatRupiah(inv.grand_total)}</span>
                   </div>
                 </div>
               ))}

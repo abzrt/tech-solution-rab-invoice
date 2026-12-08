@@ -10,16 +10,58 @@
   }
 
   body {
-    font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
-    background-color: #f1f5f9;
-    color: #0f172a;
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f8f9fb;
+    color: #141517;
+    font-feature-settings: 'tnum' on, 'lnum' on;
   }
 }
 
-/* Custom subtle scrollbars for Windows desktop feel */
+/* Signature soft sky-blue ambient glow behind top navigation & KPI bento row */
+.ambient-canvas {
+  background:
+    radial-gradient(ellipse 75% 420px at 50% -40px, rgba(208, 226, 255, 0.72) 0%, rgba(232, 241, 255, 0.45) 45%, rgba(248, 249, 251, 0) 78%),
+    #f8f9fb;
+}
+
+/* Signature diagonal hatch textures from Dribbble shot 23876744 */
+.hatch-lime {
+  background-color: #ddf730;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.35) 4px,
+    transparent 4px,
+    transparent 9px
+  );
+}
+
+.hatch-dark {
+  background-color: rgba(255, 255, 255, 0.06);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.08) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
+
+.hatch-slate-card {
+  background-color: rgba(255, 255, 255, 0.12);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.14) 5px,
+    transparent 5px,
+    transparent 12px
+  );
+}
+
+/* Subtle custom scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;

@@ -94,9 +94,11 @@ export default function SettingsPage({ onToast, onCompanyUpdated }: SettingsPage
 
   return (
     <div className="space-y-6 pb-10 max-w-5xl">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Pengaturan TECH SOLUTION</h1>
-        <p className="text-sm text-slate-500 mt-0.5">
+      <div className="pt-1">
+        <h1 className="text-[34px] leading-none font-normal tracking-[-0.025em] text-[#141517]">
+          Pengaturan TECH SOLUTION
+        </h1>
+        <p className="text-xs text-[#6E7480] mt-2">
           Atur identitas kop dokumen RAB &amp; Invoice, logo, tanda tangan, rekening bank, serta
           backup database lokal.
         </p>

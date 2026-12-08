@@ -258,22 +258,22 @@ export default function DeliveriesPage({ initialDeliveryId, onToast }: Deliverie
     const isBast = docType === 'BAST';
     return (
       <div className="space-y-6 pb-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20 bg-slate-100/95 backdrop-blur py-3 -mx-6 px-6 border-b border-slate-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20 bg-[#F8F9FB]/90 backdrop-blur-md py-3 -mx-2 px-2 border-b border-[#E6E9EF]">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setEditing(false)}
-              className="p-2 rounded-lg bg-white border border-slate-300 text-slate-600 hover:bg-slate-50"
+              className="w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#141517] hover:bg-slate-50 flex items-center justify-center"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg font-bold text-slate-900">
+                <h1 className="text-xl font-medium tracking-tight text-[#141517]">
                   {isBast ? 'Editor BAST (Berita Acara Serah Terima)' : 'Editor Surat Jalan'}
                 </h1>
                 <StatusBadge status={status} />
               </div>
-              <p className="text-xs text-slate-500 font-mono">{docNumber}</p>
+              <p className="text-xs text-[#6E7480] font-mono">{docNumber}</p>
             </div>
           </div>
 
@@ -281,7 +281,7 @@ export default function DeliveriesPage({ initialDeliveryId, onToast }: Deliverie
             <button
               type="button"
               onClick={handlePreviewPdf}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-white border border-[#E5E7EB] text-[#141517] hover:bg-slate-50 text-xs font-medium shadow-sm"
             >
               <FileDown className="w-4 h-4" />
               Preview &amp; PDF
@@ -290,9 +290,9 @@ export default function DeliveriesPage({ initialDeliveryId, onToast }: Deliverie
               type="button"
               disabled={saving}
               onClick={handleSave}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-[#232528] hover:bg-[#141517] text-white text-xs font-semibold shadow-sm disabled:opacity-50"
             >
-              <Save className="w-4 h-4" />
+              <Save className="w-4 h-4 text-[#DDF730]" />
               {saving ? 'Menyimpan...' : 'Simpan Dokumen'}
             </button>
           </div>
@@ -634,10 +634,12 @@ export default function DeliveriesPage({ initialDeliveryId, onToast }: Deliverie
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Surat Jalan &amp; BAST</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <h1 className="text-[34px] leading-none font-normal tracking-[-0.025em] text-[#141517]">
+            Surat Jalan &amp; BAST
+          </h1>
+          <p className="text-xs text-[#6E7480] mt-2">
             Buat Surat Jalan pengiriman perangkat dan Berita Acara Serah Terima (BAST) langsung dari
             RAB atau mandiri.
           </p>
@@ -649,20 +651,20 @@ export default function DeliveriesPage({ initialDeliveryId, onToast }: Deliverie
               setFromRabType('SURAT_JALAN');
               setFromRabModalOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium shadow-sm"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#DDF730] hover:brightness-95 text-[#141517] text-xs font-semibold shadow-sm"
           >
             <FileSpreadsheet className="w-4 h-4" />
             Buat dari RAB
           </button>
           <button
             onClick={() => openNew('SURAT_JALAN')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium shadow-sm"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#232528] hover:bg-[#141517] text-white text-xs font-semibold shadow-sm"
           >
-            <Truck className="w-4 h-4" />+ Surat Jalan
+            <Truck className="w-4 h-4 text-[#DDF730]" />+ Surat Jalan
           </button>
           <button
             onClick={() => openNew('BAST')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium"
+            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-white border border-[#E5E7EB] hover:bg-slate-50 text-[#141517] text-xs font-medium shadow-sm"
           >
             <ClipboardCheck className="w-4 h-4" />+ BAST
           </button>

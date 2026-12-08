@@ -93,18 +93,20 @@ export default function CatalogPage({ onToast }: CatalogPageProps) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Katalog Barang &amp; Jasa</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <h1 className="text-[34px] leading-none font-normal tracking-[-0.025em] text-[#141517]">
+            Katalog Barang &amp; Jasa
+          </h1>
+          <p className="text-xs text-[#6E7480] mt-2">
             Daftar harga standar perangkat, material, dan jasa untuk mempercepat penyusunan RAB.
           </p>
         </div>
         <button
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium shadow-sm transition-colors"
+          className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#232528] hover:bg-[#141517] text-white text-xs font-semibold shadow-sm transition-colors"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 text-[#DDF730]" />
           Tambah Item Katalog
         </button>
       </div>
