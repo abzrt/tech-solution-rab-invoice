@@ -1,0 +1,490 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (TECH SOLUTION RAB & Invoice Web App)
+// ===============================================================
+//
+// All application data is strictly user-scoped under `users/{uid}/...`.
+// No public or cross-user read/write access is permitted.
+//
+// Document: users/{uid}/meta/company_profile
+// Fields:
+//   - id: number (optional, default 1)
+//   - name: string (required, <= 200 chars)
+//   - tagline: string (optional, <= 300 chars)
+//   - address: string (optional, <= 1000 chars)
+//   - phone: string (optional, <= 100 chars)
+//   - email: string (optional, <= 200 chars)
+//   - website: string (optional, <= 300 chars)
+//   - npwp: string (optional, <= 100 chars)
+//   - bank_name: string (optional, <= 200 chars)
+//   - bank_account_number: string (optional, <= 100 chars)
+//   - bank_account_holder: string (optional, <= 200 chars)
+//   - signer_name: string (optional, <= 200 chars)
+//   - signer_title: string (optional, <= 200 chars)
+//   - logo_data: string (optional, base64 data URL, <= 750000 chars)
+//   - avatar_data: string (optional, base64 data URL, <= 750000 chars)
+//   - signature_data: string (optional, base64 data URL, <= 750000 chars)
+//   - rab_prefix: string (optional, <= 50 chars)
+//   - invoice_prefix: string (optional, <= 50 chars)
+//   - sj_prefix: string (optional, <= 50 chars)
+//   - bast_prefix: string (optional, <= 50 chars)
+//   - kwitansi_prefix: string (optional, <= 50 chars)
+//   - pdf_theme_color: string (optional, <= 30 chars)
+//   - default_tax_rate: number (optional, 0..100)
+//   - default_rab_terms: string (optional, <= 10000 chars)
+//   - default_invoice_terms: string (optional, <= 10000 chars)
+//   - updated_at: string (optional, <= 50 chars)
+//
+// Document: users/{uid}/meta/counters
+// Fields (all optional non-negative numbers):
+//   - clients, catalog, projects, rabs, invoices, payments, deliveries
+//
+// Document: users/{uid}/meta/seeded
+// Fields:
+//   - seeded_at: string (required, <= 50 chars)
+//   - version: number (required, 1..1000)
+//
+// Collection: users/{uid}/clients/{clientId}
+// Fields:
+//   - id: number (required, > 0, immutable on update)
+//   - name: string (required, <= 300 chars)
+//   - pic_name: string (optional, <= 200 chars)
+//   - phone: string (optional, <= 100 chars)
+//   - email: string (optional, <= 200 chars)
+//   - address: string (optional, <= 1000 chars)
+//   - npwp: string (optional, <= 100 chars)
+//   - notes: string (optional, <= 5000 chars)
+//   - created_at: string (optional, <= 50 chars, immutable if set)
+//
+// Collection: users/{uid}/catalog/{itemId}
+// Fields:
+//   - id: number (required, > 0, immutable on update)
+//   - code: string (optional, <= 100 chars)
+//   - name: string (required, <= 300 chars)
+//   - category: string (optional, <= 200 chars)
+//   - unit: string (optional, <= 50 chars)
+//   - unit_price: number (required, >= 0)
+//   - description: string (optional, <= 2000 chars)
+//   - created_at: string (optional, <= 50 chars, immutable if set)
+//
+// Collection: users/{uid}/projects/{projectId}
+// Fields:
+//   - id: number (required, > 0, immutable on update)
+//   - code: string (optional, <= 100 chars)
+//   - name: string (required, <= 300 chars)
+//   - client_id: number (required, >= 0)
+//   - location: string (optional, <= 500 chars)
+//   - status: string (optional, enum: Draft|Penawaran|Disetujui|Berjalan|Selesai|Dibatalkan)
+//   - start_date: string (optional, <= 50 chars)
+//   - notes: string (optional, <= 5000 chars)
+//   - created_at: string (optional, <= 50 chars, immutable if set)
+//
+// Collection: users/{uid}/rabs/{rabId}
+// Fields:
+//   - id: number (required, > 0, immutable on update)
+//   - rab_number: string (required, <= 100 chars)
+//   - project_id: number (required, >= 0)
+//   - client_id: number (required, >= 0)
+//   - title: string (required, <= 500 chars)
+//   - issue_date: string (optional, <= 50 chars)
+//   - valid_until: string (optional, <= 50 chars)
+//   - status: string (optional, enum: Draft|Terkirim|Disetujui|Revisi|Ditolak)
+//   - discount_type: string (optional, enum: percent|amount)
+//   - discount_value: number (optional, >= 0)
+//   - tax_enabled: bool (optional)
+//   - tax_rate: number (optional, 0..100)
+//   - subtotal, discount_amount, tax_amount, grand_total: number (optional, >= 0)
+//   - notes, terms: string (optional, <= 10000 chars)
+//   - created_at: string (optional, <= 50 chars, immutable if set)
+//   - updated_at: string (optional, <= 50 chars)
+//   - sections: list (optional, <= 200 items)
+//
+// Collection: users/{uid}/invoices/{invoiceId}
+// Fields:
+//   - id: number (required, > 0, immutable on update)
+//   - invoice_number: string (required, <= 100 chars)
+//   - rab_id: number | null (optional)
+//   - project_id: number | null (optional)
+//   - client_id: number (required, >= 0)
+//   - title: string (required, <= 500 chars)
+//   - billing_type: string (optional, enum: Penuh|DP|Termin|Pelunasan|Custom)
+//   - billing_percentage: number (optional, 0..100)
+//   - issue_date, due_date: string (optional, <= 50 chars)
+//   - status: string (optional, enum: Belum Bayar|Sebagian|Lunas|Jatuh Tempo|Dibatalkan)
+//   - discount_type: string (optional, enum: percent|amount)
+//   - discount_value: number (optional, >= 0)
+//   - tax_enabled: bool (optional)
+//   - tax_rate: number (optional, 0..100)
+//   - subtotal, discount_amount, tax_amount, grand_total, paid_amount, remaining_amount: number (optional, >= 0)
+//   - notes, terms: string (optional, <= 10000 chars)
+//   - created_at: string (optional, <= 50 chars, immutable if set)
+//   - updated_at: string (optional, <= 50 chars)
+//   - items: list (optional, <= 500 items)
+//   - payments: list (optional, <= 500 items)
+//
+// Collection: users/{uid}/deliveries/{deliveryId}
+// Fields:
+//   - id: number (required, > 0, immutable on update)
+//   - doc_type: string (required, enum: SURAT_JALAN|BAST)
+//   - doc_number: string (required, <= 100 chars)
+//   - project_id: number | null (optional)
+//   - rab_id: number | null (optional)
+//   - client_id: number (required, >= 0)
+//   - title: string (required, <= 500 chars)
+//   - doc_date: string (optional, <= 50 chars)
+//   - location: string (optional, <= 500 chars)
+//   - recipient_name, recipient_title, courier_name, vehicle_info: string (optional, <= 200 chars)
+//   - work_summary, warranty_notes, notes: string (optional, <= 10000 chars)
+//   - status: string (optional, enum: Draft|Selesai)
+//   - created_at: string (optional, <= 50 chars, immutable if set)
+//   - updated_at: string (optional, <= 50 chars)
+//   - items: list (optional, <= 500 items)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function isStringMax(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isOptString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptNonNegNumber(data, field) {
+      return !(field in data) || (data[field] is number && data[field] >= 0);
+    }
+
+    function isOptNumberRange(data, field, minVal, maxVal) {
+      return !(field in data) || (data[field] is number && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isOptNullableNonNegNumber(data, field) {
+      return !(field in data) || data[field] == null || (data[field] is number && data[field] >= 0);
+    }
+
+    function isOptBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isOptList(data, field, maxSize) {
+      return !(field in data) || (data[field] is list && data[field].size() <= maxSize);
+    }
+
+    function isOptEnum(data, field, allowed) {
+      return !(field in data) || (data[field] is string && data[field] in allowed);
+    }
+
+    function isImmutableIfPresent(field) {
+      return !(field in resource.data) ||
+        (field in request.resource.data && request.resource.data[field] == resource.data[field]);
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidCompanyProfile(data) {
+      return data.keys().size() <= 40 &&
+        hasRequiredFields(data, ['name']) &&
+        isStringMax(data.name, 200) &&
+        isOptNonNegNumber(data, 'id') &&
+        isOptString(data, 'tagline', 300) &&
+        isOptString(data, 'address', 1000) &&
+        isOptString(data, 'phone', 100) &&
+        isOptString(data, 'email', 200) &&
+        isOptString(data, 'website', 300) &&
+        isOptString(data, 'npwp', 100) &&
+        isOptString(data, 'bank_name', 200) &&
+        isOptString(data, 'bank_account_number', 100) &&
+        isOptString(data, 'bank_account_holder', 200) &&
+        isOptString(data, 'signer_name', 200) &&
+        isOptString(data, 'signer_title', 200) &&
+        isOptString(data, 'logo_data', 750000) &&
+        isOptString(data, 'avatar_data', 750000) &&
+        isOptString(data, 'signature_data', 750000) &&
+        isOptString(data, 'rab_prefix', 50) &&
+        isOptString(data, 'invoice_prefix', 50) &&
+        isOptString(data, 'sj_prefix', 50) &&
+        isOptString(data, 'bast_prefix', 50) &&
+        isOptString(data, 'kwitansi_prefix', 50) &&
+        isOptString(data, 'pdf_theme_color', 30) &&
+        isOptNumberRange(data, 'default_tax_rate', 0, 100) &&
+        isOptString(data, 'default_rab_terms', 10000) &&
+        isOptString(data, 'default_invoice_terms', 10000) &&
+        isOptString(data, 'updated_at', 50);
+    }
+
+    function isValidCounters(data) {
+      return hasOnlyAllowedFields(data, [
+          'clients', 'catalog', 'projects', 'rabs', 'invoices', 'payments', 'deliveries'
+        ]) &&
+        isOptNumberRange(data, 'clients', 0, 1000000000) &&
+        isOptNumberRange(data, 'catalog', 0, 1000000000) &&
+        isOptNumberRange(data, 'projects', 0, 1000000000) &&
+        isOptNumberRange(data, 'rabs', 0, 1000000000) &&
+        isOptNumberRange(data, 'invoices', 0, 1000000000) &&
+        isOptNumberRange(data, 'payments', 0, 1000000000) &&
+        isOptNumberRange(data, 'deliveries', 0, 1000000000);
+    }
+
+    function isValidSeeded(data) {
+      return hasOnlyAllowedFields(data, ['seeded_at', 'version']) &&
+        hasRequiredFields(data, ['seeded_at', 'version']) &&
+        isStringMax(data.seeded_at, 50) &&
+        data.version is number && data.version >= 1 && data.version <= 1000;
+    }
+
+    function isValidClient(data) {
+      return data.keys().size() <= 20 &&
+        hasRequiredFields(data, ['id', 'name']) &&
+        data.id is number && data.id > 0 &&
+        isStringMax(data.name, 300) &&
+        isOptString(data, 'pic_name', 200) &&
+        isOptString(data, 'phone', 100) &&
+        isOptString(data, 'email', 200) &&
+        isOptString(data, 'address', 1000) &&
+        isOptString(data, 'npwp', 100) &&
+        isOptString(data, 'notes', 5000) &&
+        isOptString(data, 'created_at', 50);
+    }
+
+    function isValidCatalogItem(data) {
+      return data.keys().size() <= 20 &&
+        hasRequiredFields(data, ['id', 'name', 'unit_price']) &&
+        data.id is number && data.id > 0 &&
+        isStringMax(data.name, 300) &&
+        data.unit_price is number && data.unit_price >= 0 &&
+        isOptString(data, 'code', 100) &&
+        isOptString(data, 'category', 200) &&
+        isOptString(data, 'unit', 50) &&
+        isOptString(data, 'description', 2000) &&
+        isOptString(data, 'created_at', 50);
+    }
+
+    function isValidProject(data) {
+      return data.keys().size() <= 25 &&
+        hasRequiredFields(data, ['id', 'name', 'client_id']) &&
+        data.id is number && data.id > 0 &&
+        isStringMax(data.name, 300) &&
+        data.client_id is number && data.client_id >= 0 &&
+        isOptString(data, 'code', 100) &&
+        isOptString(data, 'location', 500) &&
+        isOptEnum(data, 'status', [
+          'Draft', 'Penawaran', 'Disetujui', 'Berjalan', 'Selesai', 'Dibatalkan'
+        ]) &&
+        isOptString(data, 'start_date', 50) &&
+        isOptString(data, 'notes', 5000) &&
+        isOptString(data, 'created_at', 50);
+    }
+
+    function isValidRab(data) {
+      return data.keys().size() <= 40 &&
+        hasRequiredFields(data, ['id', 'rab_number', 'project_id', 'client_id', 'title']) &&
+        data.id is number && data.id > 0 &&
+        isStringMax(data.rab_number, 100) &&
+        data.project_id is number && data.project_id >= 0 &&
+        data.client_id is number && data.client_id >= 0 &&
+        isStringMax(data.title, 500) &&
+        isOptString(data, 'issue_date', 50) &&
+        isOptString(data, 'valid_until', 50) &&
+        isOptEnum(data, 'status', ['Draft', 'Terkirim', 'Disetujui', 'Revisi', 'Ditolak']) &&
+        isOptEnum(data, 'discount_type', ['percent', 'amount']) &&
+        isOptNonNegNumber(data, 'discount_value') &&
+        isOptBool(data, 'tax_enabled') &&
+        isOptNumberRange(data, 'tax_rate', 0, 100) &&
+        isOptNonNegNumber(data, 'subtotal') &&
+        isOptNonNegNumber(data, 'discount_amount') &&
+        isOptNonNegNumber(data, 'tax_amount') &&
+        isOptNonNegNumber(data, 'grand_total') &&
+        isOptString(data, 'notes', 10000) &&
+        isOptString(data, 'terms', 10000) &&
+        isOptString(data, 'created_at', 50) &&
+        isOptString(data, 'updated_at', 50) &&
+        isOptList(data, 'sections', 200);
+    }
+
+    function isValidInvoice(data) {
+      return data.keys().size() <= 45 &&
+        hasRequiredFields(data, ['id', 'invoice_number', 'client_id', 'title']) &&
+        data.id is number && data.id > 0 &&
+        isStringMax(data.invoice_number, 100) &&
+        isOptNullableNonNegNumber(data, 'rab_id') &&
+        isOptNullableNonNegNumber(data, 'project_id') &&
+        data.client_id is number && data.client_id >= 0 &&
+        isStringMax(data.title, 500) &&
+        isOptEnum(data, 'billing_type', ['Penuh', 'DP', 'Termin', 'Pelunasan', 'Custom']) &&
+        isOptNumberRange(data, 'billing_percentage', 0, 100) &&
+        isOptString(data, 'issue_date', 50) &&
+        isOptString(data, 'due_date', 50) &&
+        isOptEnum(data, 'status', [
+          'Belum Bayar', 'Sebagian', 'Lunas', 'Jatuh Tempo', 'Dibatalkan'
+        ]) &&
+        isOptEnum(data, 'discount_type', ['percent', 'amount']) &&
+        isOptNonNegNumber(data, 'discount_value') &&
+        isOptBool(data, 'tax_enabled') &&
+        isOptNumberRange(data, 'tax_rate', 0, 100) &&
+        isOptNonNegNumber(data, 'subtotal') &&
+        isOptNonNegNumber(data, 'discount_amount') &&
+        isOptNonNegNumber(data, 'tax_amount') &&
+        isOptNonNegNumber(data, 'grand_total') &&
+        isOptNonNegNumber(data, 'paid_amount') &&
+        isOptNonNegNumber(data, 'remaining_amount') &&
+        isOptString(data, 'notes', 10000) &&
+        isOptString(data, 'terms', 10000) &&
+        isOptString(data, 'created_at', 50) &&
+        isOptString(data, 'updated_at', 50) &&
+        isOptList(data, 'items', 500) &&
+        isOptList(data, 'payments', 500);
+    }
+
+    function isValidDelivery(data) {
+      return data.keys().size() <= 40 &&
+        hasRequiredFields(data, ['id', 'doc_type', 'doc_number', 'client_id', 'title']) &&
+        data.id is number && data.id > 0 &&
+        data.doc_type is string && data.doc_type in ['SURAT_JALAN', 'BAST'] &&
+        isStringMax(data.doc_number, 100) &&
+        isOptNullableNonNegNumber(data, 'project_id') &&
+        isOptNullableNonNegNumber(data, 'rab_id') &&
+        data.client_id is number && data.client_id >= 0 &&
+        isStringMax(data.title, 500) &&
+        isOptString(data, 'doc_date', 50) &&
+        isOptString(data, 'location', 500) &&
+        isOptString(data, 'recipient_name', 200) &&
+        isOptString(data, 'recipient_title', 200) &&
+        isOptString(data, 'courier_name', 200) &&
+        isOptString(data, 'vehicle_info', 200) &&
+        isOptString(data, 'work_summary', 10000) &&
+        isOptString(data, 'warranty_notes', 10000) &&
+        isOptString(data, 'notes', 10000) &&
+        isOptEnum(data, 'status', ['Draft', 'Selesai']) &&
+        isOptString(data, 'created_at', 50) &&
+        isOptString(data, 'updated_at', 50) &&
+        isOptList(data, 'items', 500);
+    }
+
+    // ===============================================================
+    // User-Scoped Rules (`users/{uid}/...`)
+    // ===============================================================
+
+    match /users/{uid} {
+      // Meta documents
+      match /meta/company_profile {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidCompanyProfile(request.resource.data);
+        allow update: if isOwner(uid) && isValidCompanyProfile(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+
+      match /meta/counters {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidCounters(request.resource.data);
+        allow update: if isOwner(uid) && isValidCounters(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+
+      match /meta/seeded {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidSeeded(request.resource.data);
+        allow update: if isOwner(uid) && isValidSeeded(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+
+      // Clients
+      match /clients/{clientId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidClient(request.resource.data);
+        allow update: if isOwner(uid) &&
+          isValidClient(request.resource.data) &&
+          isImmutableIfPresent('id') &&
+          isImmutableIfPresent('created_at');
+        allow delete: if isOwner(uid);
+      }
+
+      // Catalog Items
+      match /catalog/{itemId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidCatalogItem(request.resource.data);
+        allow update: if isOwner(uid) &&
+          isValidCatalogItem(request.resource.data) &&
+          isImmutableIfPresent('id') &&
+          isImmutableIfPresent('created_at');
+        allow delete: if isOwner(uid);
+      }
+
+      // Projects
+      match /projects/{projectId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidProject(request.resource.data);
+        allow update: if isOwner(uid) &&
+          isValidProject(request.resource.data) &&
+          isImmutableIfPresent('id') &&
+          isImmutableIfPresent('created_at');
+        allow delete: if isOwner(uid);
+      }
+
+      // RAB Documents
+      match /rabs/{rabId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidRab(request.resource.data);
+        allow update: if isOwner(uid) &&
+          isValidRab(request.resource.data) &&
+          isImmutableIfPresent('id') &&
+          isImmutableIfPresent('created_at');
+        allow delete: if isOwner(uid);
+      }
+
+      // Invoices
+      match /invoices/{invoiceId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidInvoice(request.resource.data);
+        allow update: if isOwner(uid) &&
+          isValidInvoice(request.resource.data) &&
+          isImmutableIfPresent('id') &&
+          isImmutableIfPresent('created_at');
+        allow delete: if isOwner(uid);
+      }
+
+      // Deliveries (Surat Jalan & BAST)
+      match /deliveries/{deliveryId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidDelivery(request.resource.data);
+        allow update: if isOwner(uid) &&
+          isValidDelivery(request.resource.data) &&
+          isImmutableIfPresent('id') &&
+          isImmutableIfPresent('created_at');
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    // ===============================================================
+    // Default Deny All
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

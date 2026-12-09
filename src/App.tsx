@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   FileSpreadsheet,
   LayoutGrid,
+  LogOut,
   Package,
   Receipt,
   Settings,
@@ -38,7 +39,12 @@ type RouteName =
   | 'catalog'
   | 'settings';
 
-export default function App() {
+interface AppProps {
+  userEmail?: string | null;
+  onLogout?: () => void;
+}
+
+export default function App({ userEmail, onLogout }: AppProps = {}) {
   const [route, setRoute] = useState<RouteName>('invoices');
   const [routeParams, setRouteParams] = useState<Record<string, unknown>>({});
   const [company, setCompany] = useState<CompanyProfile | null>(null);
@@ -93,7 +99,7 @@ export default function App() {
           <img
             src={OFFICIAL_TECH_SOLUTION_LOGO}
             alt="TECH SOLUTION"
-            className="w-10 h-10 rounded-xl object-contain bg-white p-0.5 border border-[#E5E7EB] shadow-sm group-hover:scale-105 transition-transform"
+            className="w-11 h-11 object-contain group-hover:scale-105 transition-transform"
           />
           <div className="text-left leading-tight">
             <div className="text-[15px] font-semibold tracking-tight text-[#141517]">
@@ -216,6 +222,15 @@ export default function App() {
               <AvatarCircle name={company?.signer_name || 'TS'} size="lg" />
             )}
           </button>
+          {onLogout && (
+            <button
+              onClick={onLogout}
+              title={`Keluar (${userEmail || 'Akun'})`}
+              className="w-10 h-10 rounded-full flex items-center justify-center border bg-white/80 text-[#4B5563] border-[#E5E7EB] hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition-all"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </header>
 

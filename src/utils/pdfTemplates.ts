@@ -80,7 +80,7 @@ function buildStyles(themeColor: string): string {
     width: 72px;
     height: 72px;
     object-fit: contain;
-    background: #ffffff;
+    background: transparent;
     flex-shrink: 0;
   }
   .brand-name {

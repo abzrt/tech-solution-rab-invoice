@@ -202,7 +202,7 @@ export default function SettingsPage({ onToast, onCompanyUpdated }: SettingsPage
                 Logo TECH SOLUTION (Default Resmi)
               </label>
               <div className="flex items-center gap-3">
-                <div className="w-20 h-20 rounded-xl border border-slate-200 bg-white p-1 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                <div className="w-20 h-20 flex items-center justify-center shrink-0">
                   <img
                     src={OFFICIAL_TECH_SOLUTION_LOGO}
                     alt="Logo TECH SOLUTION"
