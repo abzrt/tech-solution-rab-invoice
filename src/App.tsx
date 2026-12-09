@@ -6,7 +6,6 @@ import {
   LayoutGrid,
   LogOut,
   Package,
-  Receipt,
   Settings,
   Truck,
   Users,
