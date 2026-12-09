@@ -49,6 +49,7 @@ export default function App({ userEmail, onLogout }: AppProps = {}) {
   const [routeParams, setRouteParams] = useState<Record<string, unknown>>({});
   const [company, setCompany] = useState<CompanyProfile | null>(null);
   const [toast, setToast] = useState<{ msg: string; type: 'success' | 'error' } | null>(null);
+  const [logoutToastOpen, setLogoutToastOpen] = useState(false);
 
   useEffect(() => {
     window.api.getCompanyProfile().then(setCompany).catch(() => {});
@@ -60,6 +61,12 @@ export default function App({ userEmail, onLogout }: AppProps = {}) {
       setToast((prev) => (prev?.msg === msg ? null : prev));
     }, 3800);
   };
+
+  useEffect(() => {
+    if (!logoutToastOpen) return;
+    const timer = setTimeout(() => setLogoutToastOpen(false), 6000);
+    return () => clearTimeout(timer);
+  }, [logoutToastOpen]);
 
   const navigate = (nextRoute: string, params: Record<string, unknown> = {}) => {
     setRoute(nextRoute as RouteName);
@@ -224,7 +231,7 @@ export default function App({ userEmail, onLogout }: AppProps = {}) {
           </button>
           {onLogout && (
             <button
-              onClick={onLogout}
+              onClick={() => setLogoutToastOpen(true)}
               title={`Keluar (${userEmail || 'Akun'})`}
               className="w-10 h-10 rounded-full flex items-center justify-center border bg-white/80 text-[#4B5563] border-[#E5E7EB] hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition-all"
             >
@@ -270,8 +277,36 @@ export default function App({ userEmail, onLogout }: AppProps = {}) {
         </div>
       </main>
 
+      {/* Logout Confirmation Toast */}
+      {logoutToastOpen && onLogout && (
+        <div className="fixed bottom-5 right-6 z-50">
+          <div className="flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border border-white/10 bg-[#232528] text-white text-xs">
+            <LogOut className="w-4 h-4 text-[#DDF730] shrink-0" />
+            <div className="leading-snug pr-1">
+              <div className="font-semibold">Yakin ingin keluar dari akun?</div>
+              {userEmail && <div className="text-[11px] text-[#9CA3AF]">{userEmail}</div>}
+            </div>
+            <button
+              onClick={() => setLogoutToastOpen(false)}
+              className="h-7 px-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium transition-colors"
+            >
+              Batal
+            </button>
+            <button
+              onClick={() => {
+                setLogoutToastOpen(false);
+                onLogout();
+              }}
+              className="h-7 px-3.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-semibold transition-colors"
+            >
+              Ya, Keluar
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Toast Notification */}
-      {toast && (
+      {toast && !logoutToastOpen && (
         <div className="fixed bottom-5 right-6 z-50">
           <div
             className={`flex items-center gap-2.5 px-4 py-3 rounded-full shadow-lg border text-xs font-semibold ${
